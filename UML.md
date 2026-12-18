@@ -68,7 +68,7 @@ classDiagram
         TOKYO
     }
 
-    Agency "1" -- "1" Manager
+    Agency "1" *-- "0..1" Manager
     Agency "1" -- "*" Advisor
     Advisor "1" -- "0..10" Client
     Client "1" -- "1" CurrentAccount

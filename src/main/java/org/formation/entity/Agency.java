@@ -14,15 +14,15 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class Agency {
 
-    @Id
-    private String id;
-    private LocalDate creationDate;
-    @OneToOne(cascade = CascadeType.ALL)
-    private Manager manager;
+	@Id
+	private String id;
+	private LocalDate creationDate;
+	@OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
+	private Manager manager;
 
-    public Agency(String id, LocalDate creationDate, Manager manager) {
-        this.id = id;
-        this.creationDate = creationDate;
-        this.manager = manager;
-    }
+	public Agency(String id, LocalDate creationDate, Manager manager) {
+		this.id = id;
+		this.creationDate = creationDate;
+		this.manager = manager;
+	}
 }
