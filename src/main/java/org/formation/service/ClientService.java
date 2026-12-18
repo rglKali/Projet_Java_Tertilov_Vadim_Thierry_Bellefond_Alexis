@@ -86,6 +86,7 @@ public class ClientService {
 			card.setActive(false);
 			card.setCurrentAccount(null);
 		}
+		client.get().getCurrentAccount().getCards().clear();
 
 		clientRepository.delete(client.get());
 		return true;

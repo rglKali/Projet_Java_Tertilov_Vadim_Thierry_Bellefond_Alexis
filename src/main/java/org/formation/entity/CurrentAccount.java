@@ -3,7 +3,6 @@ package org.formation.entity;
 import java.util.ArrayList;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.OneToMany;
 import lombok.Getter;
@@ -18,7 +17,7 @@ public class CurrentAccount extends Account {
 
     private double maxDebt = 1000;
 
-    @OneToMany(mappedBy = "bank_card", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "currentAccount")
     private List<BankCard> cards = new ArrayList<>();
 
     public CurrentAccount(String accountNumber, double balance) {
