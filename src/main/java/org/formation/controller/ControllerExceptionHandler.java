@@ -1,5 +1,6 @@
 package org.formation.controller;
 
+import org.formation.exception.BusinessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -21,5 +22,11 @@ public class ControllerExceptionHandler {
 			errors.put(error.getField(), error.getDefaultMessage());
 		}
 		return errors;
+	}
+
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	@ExceptionHandler(BusinessException.class)
+	Map<String, String> handleBusiness(BusinessException e) {
+		return Map.of("message", e.getMessage());
 	}
 }
