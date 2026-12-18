@@ -51,6 +51,13 @@ classDiagram
         double amount
         LocalDate date
     }
+    class Transaction {
+        Long id
+        String fromAccountNumber
+        String toAccountNumber
+        double amount
+        LocalDateTime date
+    }
     class ClientType {
         <<enumeration>>
         INDIVIDUAL
