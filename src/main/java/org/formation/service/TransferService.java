@@ -7,6 +7,8 @@ import org.formation.entity.Transaction;
 import org.formation.exception.BusinessException;
 import org.formation.repository.AccountRepository;
 import org.formation.repository.TransactionRepository;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +34,11 @@ public class TransferService {
 		to.setBalance(to.getBalance() + dto.amount());
 
 		transactionRepository.save(new Transaction(dto.fromAccountNumber(), dto.toAccountNumber(), dto.amount()));
+	}
+
+	@Transactional(readOnly = true)
+	public Page<Transaction> transactions(Pageable pageable) {
+		return transactionRepository.findAll(pageable);
 	}
 
 	private Account find(String accountNumber) {
